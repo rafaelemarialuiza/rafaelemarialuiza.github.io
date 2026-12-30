@@ -177,7 +177,7 @@ form[hidden],#semlink[hidden]{display:none}#semlink{padding:24px;border:1px soli
     <div><h3 id="gt"></h3><label id="lv" for="valor" hidden>Valor em reais<input id="valor" inputmode="decimal" value="100"></label><p id="gp"></p>
       <div id="has"><p><button type="button" class="btn" id="copy">Copiar código Pix</button></p><p id="code"></p></div>
       <p id="cc" hidden><a class="btn" id="card" target="_blank" rel="noopener" href="#presentes">Pagar com cartão</a></p>
-      <p><a class="btn alt" id="aviso" target="_blank" rel="noopener" href="https://wa.me/">Avisar os noivos</a></p><button type="button" class="btn alt" id="fechar">Voltar aos presentes</button></div>
+      <p><a class="btn alt" id="aviso" target="_blank" rel="noopener" href="https://wa.me/">Mandar um recado (opcional)</a></p><button type="button" class="btn alt" id="fechar">Voltar aos presentes</button></div>
   </div></dialog>
 </div></section>
 
@@ -267,6 +267,7 @@ const GIFTS=[        // [nome, valor em reais (0 = valor livre), cor do fundo, d
  ["Progressão de carreira: de namorados a casados", 1000, "#4a5530", "<path d=\"M14 78V64h22V52h22V40h22V28h26v50z\" fill=\"#e6cfa4\"/><path d=\"M14 64h22V52h22V40h22V28h26\" fill=\"none\" stroke=\"#fffdf5\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#e6b23c\" stroke-width=\"4\"><circle cx=\"88\" cy=\"17\" r=\"8\"/><circle cx=\"99\" cy=\"17\" r=\"8\"/></g><path d=\"M0 10C-13 2-11-9-4-9-1-9 0-6 0-5 0-6 1-9 4-9 11-9 13 2 0 10Z\" transform=\"translate(25 52) scale(0.75)\" fill=\"#c0432f\"/>"],
  ["Patrocínio oficial do “felizes para sempre”", 1200, "#7a3b32", "<g transform=\"rotate(-14 44 44)\"><path d=\"M32 18h22l-2 20a9 9 0 0 1-18 0z\" fill=\"#fff3cf\"/><path d=\"M43 47v20M34 68h18\" stroke=\"#fff3cf\" stroke-width=\"3\"/></g><g transform=\"rotate(14 76 44)\"><path d=\"M66 18h22l-2 20a9 9 0 0 1-18 0z\" fill=\"#fff3cf\"/><path d=\"M77 47v20M68 68h18\" stroke=\"#fff3cf\" stroke-width=\"3\"/></g><path d=\"M60 8l2 6 6 1-5 4 2 6-5-3-5 3 2-6-5-4 6-1z\" fill=\"#e6b23c\"/>"],
  ["Financiamento integral do projeto “Felizes para sempre”", 1500, "#4a5530", "<path d=\"M38 16h44v18c0 16-9 24-22 24s-22-8-22-24z\" fill=\"#e6c272\"/><path d=\"M38 22H26c0 14 6 20 14 20M82 22h12c0 14-6 20-14 20\" fill=\"none\" stroke=\"#e6c272\" stroke-width=\"4\"/><path d=\"M60 58v9\" stroke=\"#c99a45\" stroke-width=\"7\"/><path d=\"M44 67h32v8H44z\" fill=\"#8a4b2c\"/><path d=\"M60 46c-10-6-11-15-5-16 3 0 5 3 5 5 0-2 2-5 5-5 6 1 5 10-5 16z\" fill=\"#c0432f\"/>"],
+ ["Se Deus tocar seu coração", 3500, "#4a5530", "<path d=\"M60 44L120.0 44.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M60 44L112.0 74.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M60 44L90.0 96.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M60 44L60.0 104.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M60 44L30.0 96.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M60 44L8.0 74.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M60 44L0.0 44.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M60 44L8.0 14.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M60 44L30.0 -8.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M60 44L60.0 -16.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M60 44L90.0 -8.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M60 44L112.0 14.0\" stroke=\"#f0d596\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><circle cx=\"60\" cy=\"44\" r=\"24\" fill=\"#f0d596\" opacity=\".35\"/><path d=\"M0 10C-13 2-11-9-4-9-1-9 0-6 0-5 0-6 1-9 4-9 11-9 13 2 0 10Z\" transform=\"translate(60 44) scale(2.1)\" fill=\"#c0432f\"/><path d=\"M48 30q4-4 8 0\" fill=\"none\" stroke=\"#fff3cf\" stroke-width=\"2.400\" stroke-linecap=\"round\"/>"],
  ["Edital aberto: você define o valor", 0, "#f1c9b4", "<g transform=\"translate(40 14) rotate(4)\"><rect width=\"40\" height=\"56\" rx=\"1.5\" fill=\"#fffdf5\"/><path d=\"M5 9h30M5 15h30M5 21h26\" stroke=\"#b9ad92\" stroke-width=\"1.6\"/></g><g transform=\"translate(88 62) rotate(35)\"><path d=\"M-4-40h8V0l-4 9-4-9z\" fill=\"#c99a45\"/><path d=\"M-4 0h8l-4 9z\" fill=\"#43382c\"/><path d=\"M-4-40h8v-7h-8z\" fill=\"#c4674a\"/></g><path d=\"M48 56c5-6 8 5 13-1s6 2 9 0\" fill=\"none\" stroke=\"#2f3a52\" stroke-width=\"2\"/>"]
 ];
 </script>
@@ -311,7 +312,8 @@ const GIFTS=[        // [nome, valor em reais (0 = valor livre), cor do fundo, d
   const pronto=abrir().catch(()=>{});window.convitePronto=pronto;
   const fld=(i,v)=>i+String(v.length).padStart(2,'0')+v;
   const crc=s=>{let c=0xffff;for(const ch of s){c^=ch.charCodeAt(0)<<8;for(let k=0;k<8;k++)c=(c&0x8000?(c<<1)^0x1021:c<<1)&0xffff}return c.toString(16).toUpperCase().padStart(4,'0')};
-  const brcode=(key,v)=>{const p=fld('00','01')+fld('26',fld('00','br.gov.bcb.pix')+fld('01',key))+fld('52','0000')+fld('53','986')+fld('54',v.toFixed(2))+fld('58','BR')+fld('59','RAFAEL E MARIA LUIZA')+fld('60','BELO HORIZONTE')+fld('62',fld('05','***'))+'6304';return p+crc(p)};
+  const limpa=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ,.-]/g,'').replace(/\s+/g,' ').trim();
+  const brcode=(key,v,d)=>{const info=d?fld('02',(x=>x.length>40?x.slice(0,41).replace(/\s+\S*$/,''):x)(limpa('Presente '+d))):'';const p=fld('00','01')+fld('26',fld('00','br.gov.bcb.pix')+fld('01',key)+info)+fld('52','0000')+fld('53','986')+fld('54',v.toFixed(2))+fld('58','BR')+fld('59','RAFAEL E MARIA LUIZA')+fld('60','BELO HORIZONTE')+fld('62',fld('05','***'))+'6304';return p+crc(p)};
 
   let cur=-1;
   $('gifts').innerHTML=GIFTS.map(([n,v,c,d],i)=>`<button type="button" class="gift" id="g${i}"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="${c}"/>${d}</svg><span>${n}</span><b>${v?brl(v).replace(',00',''):'Você escolhe'}</b><i>Presentear</i></button>`).join('');
@@ -319,36 +321,10 @@ const GIFTS=[        // [nome, valor em reais (0 = valor livre), cor do fundo, d
     if(cur<0)return;const [n,fix]=GIFTS[cur],v=fix||parseFloat($('valor').value.replace(/\.(?=\d{3})/g,'').replace(',','.'))||0;
     $('lv').hidden=!!fix;$('gt').textContent=n;
     const ok=PIX&&v>0;$('pix').classList.toggle('nokey',!ok);$('has').hidden=!ok;$('qr').innerHTML='';
-    $('gp').textContent=!PIX?'A chave Pix dos noivos ainda não foi colocada neste site.':ok?`${brl(v)}. Aponte a câmera do app do seu banco ou copie o código.`:'Digite um valor.';
-    if(ok){const c=brcode(PIX,v);$('code').textContent=c;if(window.qrcode){const q=qrcode(0,'M');q.addData(c);q.make();$('qr').innerHTML=q.createSvgTag({scalable:true,margin:2})}}
+    $('gp').textContent=!PIX?'A chave Pix dos noivos ainda não foi colocada neste site.':ok?`${brl(v)}. Aponte a câmera do app do seu banco ou copie o código. O nome do presente já vai na descrição do Pix, então não precisa avisar os noivos.`:'Digite um valor.';
+    if(ok){const c=brcode(PIX,v,n);$('code').textContent=c;if(window.qrcode){const q=qrcode(0,'M');q.addData(c);q.make();$('qr').innerHTML=q.createSvgTag({scalable:true,margin:2})}}
     const cc=GIFTS[cur][4]||CARTAO;$('cc').hidden=!cc;if(cc)$('card').href=cc;
     $('aviso').href=wa(`Olá, Rafael & Maria Luiza! Escolhi um presente para vocês: ${n}${v>0?' ('+brl(v)+')':''}. Com carinho, `);
   };
   $('gifts').addEventListener('click',e=>{const b=e.target.closest('.gift');if(!b)return;cur=+b.id.slice(1);$('copy').textContent='Copiar código Pix';show();$('pix').showModal()});
-  $('fechar').addEventListener('click',()=>$('pix').close());$('pix').addEventListener('click',e=>{if(e.target===$('pix'))$('pix').close()});
-  document.querySelector('.faixa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    document.querySelectorAll('.faixa button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    GIFTS.forEach(([,v],i)=>{$('g'+i).hidden=!!v&&(v<+b.dataset.a||v>+b.dataset.b)})});
-  $('valor').addEventListener('input',show);
-  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Código copiado'}catch{$('copy').textContent='Segure o código abaixo para copiar'}});
-}
-</script>
-<script>
-{
-  const n=new Date(),d=Math.round((Date.UTC(2027,6,31)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
-  document.getElementById('count').textContent=d>1?`Faltam ${d} dias`:d===1?'É amanhã!':d===0?'É hoje!':'';
-  const c=document.getElementById('cover'),R=[...document.querySelectorAll('main,section,footer')],b=document.getElementById('env');
-  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const shut=document.documentElement.classList.contains('js');
-  if(shut){R.forEach(x=>x.inert=true);document.body.style.overflow='hidden'}
-  b.addEventListener('click',()=>{
-    if(c.classList.contains('open'))return;
-    c.classList.add('open');
-    setTimeout(()=>{c.classList.add('gone');R.forEach(x=>x.inert=false);document.body.style.overflow='';scrollTo(0,0)},calm?0:2300);
-    setTimeout(()=>c.remove(),calm?50:3200);
-  });
-}
-</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i);let t=false;const F=()=>[...document.querySelectorAll('#f input,#f textarea,#valor')];addEventListener('input',()=>{t=true});h?.snapshot?.(()=>t?{v:F().map(e=>[e.id,e.type==='radio'?e.checked:e.value])}:{});h?.ready?.(async d=>{await window.convitePronto;if(!d?.v)return;t=true;for(const[i,x]of d.v){const e=$(i);if(!e)continue;if(e.type==='radio')e.checked=x;else e.value=x}$('f').dispatchEvent(new Event('input',{bubbles:true}))})</script>
-</body>
-</html>
+  $('fechar').addEventListener('click',()=>$('pix').close());$('pix').addEventListener('click',e=>{if(e.target===$('pix'))$('pix').clos
