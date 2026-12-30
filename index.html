@@ -16,7 +16,7 @@ svg{display:block}
 .script{font-family:"Pinyon Script","Snell Roundhand",cursive}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>document.documentElement.classList.add(...(/^#(presenca|presentes|local)$/.test(location.hash)?[]:['js']))</script>
+<script>document.documentElement.classList.add(...(/^#(presenca|presentes|local|noivos)$/.test(location.hash)?[]:['js']))</script>
 </head>
 <body>
 
@@ -138,13 +138,13 @@ form[hidden],#semlink[hidden]{display:none}#semlink{padding:24px;border:1px soli
 <section id="presenca"><div>
   <h2>Confirme sua presença</h2>
   <p class="lead">Até 30 de junho de 2027.</p>
-  <div id="semlink"><p>A confirmação é feita pelo link pessoal que você recebeu com o convite. Abra o site por ele para ver o seu nome aqui.</p><a class="btn" id="pedir" target="_blank" rel="noopener" href="https://wa.me/">Não encontrei meu link</a></div>
+  <div id="semlink"><p>A confirmação é feita pelo link pessoal que você recebeu com o convite. Abra o site por ele para ver o seu nome aqui. Se não encontrar o seu link, peça aos noivos.</p></div>
   <form id="f" novalidate hidden>
     <p class="w" style="margin:0" id="oi">Este convite é para as pessoas abaixo. Marque quem vem.</p>
     <div class="w" id="people" style="display:grid;gap:16px"></div>
     <label class="w" for="comida">Alguma restrição alimentar? (opcional)<input id="comida"></label>
     <label class="w" for="recado">Um recado para os noivos (opcional)<textarea id="recado" rows="3"></textarea></label>
-    <div class="w"><a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/">Enviar pelo WhatsApp</a></div>
+    <div class="w"><button type="button" class="btn" id="send">Enviar confirmação</button></div>
     <p class="msg w" id="fm" role="status"></p>
   </form>
 </div></section>
@@ -162,7 +162,7 @@ form[hidden],#semlink[hidden]{display:none}#semlink{padding:24px;border:1px soli
 #pix{width:min(680px,calc(100vw - 28px));max-height:92vh;overflow:auto;border:0;padding:clamp(22px,5vw,36px);background:var(--paper);color:var(--ink);border-radius:8px}
 #pix::backdrop{background:#1b210fb0}
 #box{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:26px;align-items:center}.nokey #box{grid-template-columns:minmax(0,1fr)}.nokey #qr{display:none}
-#pix h3{margin:0 0 6px;font:600 30px/1.1 "Cormorant Garamond",Georgia,serif}#pix p{margin:0 0 12px}
+#pix h3{margin:0 0 6px;font:600 30px/1.1 "Cormorant Garamond",Georgia,serif}#pix p{margin:0 0 12px}#rf{margin-top:8px;border-top:1px solid #d9c48d;padding-top:12px}#rf label{display:block;margin:0 0 10px;font-weight:600}
 #qr svg{width:100%;height:auto;background:#fff}
 #code{font:13px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all}
 @media(max-width:560px){.gifts{grid-template-columns:1fr 1fr;gap:10px}.gift{font-size:18px}#box{grid-template-columns:minmax(0,1fr)}#qr{max-width:210px;margin:auto;width:100%}}
@@ -177,7 +177,10 @@ form[hidden],#semlink[hidden]{display:none}#semlink{padding:24px;border:1px soli
     <div><h3 id="gt"></h3><label id="lv" for="valor" hidden>Valor em reais (mínimo R$ 100)<input id="valor" inputmode="decimal" value="100"></label><p id="gp"></p>
       <div id="has"><p><button type="button" class="btn" id="copy">Copiar código Pix</button></p><p id="code"></p></div>
       <p id="cc" hidden><a class="btn" id="card" target="_blank" rel="noopener" href="#presentes">Pagar com cartão</a></p>
-      <p><a class="btn alt" id="aviso" target="_blank" rel="noopener" href="https://wa.me/">Mandar um recado (opcional)</a></p><button type="button" class="btn alt" id="fechar">Voltar aos presentes</button></div>
+      <form id="rf" novalidate><p style="margin:6px 0 8px;font-weight:600">Deixe seu nome e um recado para os noivos</p>
+        <label for="rnome">Seu nome<input id="rnome" autocomplete="name" maxlength="120"></label>
+        <label for="rtexto">Recado (opcional)<textarea id="rtexto" rows="3" maxlength="2000"></textarea></label>
+        <p style="margin:10px 0 4px"><button type="submit" class="btn alt" id="renviar">Enviar recado</button></p><p class="msg" id="rmsg" role="status"></p></form><button type="button" class="btn alt" id="fechar">Voltar aos presentes</button></div>
   </div></dialog>
 </div></section>
 
@@ -198,6 +201,23 @@ footer{background:var(--deep);color:#f8f1dc;text-align:center;padding:0 20px 46p
   </div>
   <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Atal%C3%A1ia%2C%2062%20-%20Jaqueline%2C%20Belo%20Horizonte%20-%20MG%2C%2031748-400">Abrir no mapa</a><a class="btn alt" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Casamento%20Rafael%20%26%20Maria%20Luiza&amp;dates=20270731T163000/20270801T000000&amp;ctz=America/Sao_Paulo&amp;location=Jardim%20Secreto%2C%20R.%20Atal%C3%A1ia%2C%2062%2C%20Jaqueline%2C%20Belo%20Horizonte%20-%20MG">Salvar na agenda</a>
 </div></section>
+<style>
+#noivos{display:none;background:var(--tex)}.adm #noivos{display:block}.adm main,.adm section:not(#noivos),.adm footer{display:none}
+#login{display:grid;gap:12px;max-width:380px}#painel[hidden],#login[hidden]{display:none}
+.kpi{display:flex;flex-wrap:wrap;gap:12px 36px;margin:6px 0 26px}.kpi b{display:block;font:600 44px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.tb{overflow-x:auto;margin:0 0 30px}#noivos table{width:100%;border-collapse:collapse;font-size:17px}#noivos th,#noivos td{text-align:left;padding:8px 10px;border-bottom:1px solid #d9c48d;vertical-align:top}#noivos th{font-weight:700}
+#noivos h3{margin:26px 0 8px;font:600 28px/1.1 "Cormorant Garamond",Georgia,serif}
+</style>
+<section id="noivos"><div>
+  <h2>Cantinho dos noivos</h2>
+  <form id="login" novalidate><label for="lemail">E-mail<input id="lemail" type="email" autocomplete="username"></label><label for="lsenha">Senha<input id="lsenha" type="password" autocomplete="current-password"></label><p style="margin:0"><button class="btn" id="lentrar">Entrar</button></p><p class="msg" id="lmsg" role="status"></p></form>
+  <div id="painel" hidden>
+    <p style="margin:0 0 14px"><button type="button" class="btn alt" id="latual">Atualizar</button> <button type="button" class="btn alt" id="lsair">Sair</button></p>
+    <div class="kpi" id="kpi"></div>
+    <h3>Confirmações</h3><p class="msg" style="font-weight:500">Se um convite enviou mais de uma vez, vale a resposta mais recente.</p><div class="tb"><table class="stack"><thead><tr><th>Data</th><th>Convite</th><th>Vão</th><th>Não vão</th><th>Restrição</th><th>Recado</th></tr></thead><tbody id="tconf"></tbody></table></div>
+    <h3>Recados e presentes</h3><div class="tb"><table class="stack"><thead><tr><th>Data</th><th>Nome</th><th>Presente</th><th>Valor</th><th>Recado</th></tr></thead><tbody id="trec"></tbody></table></div>
+  </div>
+</div></section>
 <footer><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#seal"/></svg><p>Esperamos você!</p></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -205,6 +225,10 @@ footer{background:var(--deep);color:#f8f1dc;text-align:center;padding:0 20px 46p
 /* ===== DADOS DOS NOIVOS: preencher aqui ===== */
 const WHATSAPP='';   // só números, com 55 e DDD. Vazio: o convidado escolhe o contato
 const PIX='malupertence@gmail.com';        // chave Pix que recebe os presentes (fica visível para os convidados)
+/* Supabase: recados e confirmações (só os noivos leem, em #noivos) */
+const SB_URL='https://lxwbvtdhejfsatmaprpj.supabase.co';
+const SB_KEY='sb_publishable_Mgxekjhu9lDXPQSCmHvVeA_Dcat0XtD';
+async function sb(t,row){const r=await fetch(`${SB_URL}/rest/v1/${t}`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});if(!r.ok)throw new Error(r.status)}
 /* Convites lacrados: os nomes só abrem com o código do link pessoal (…#codigo) */
 const CONVITES={"54af68a47e2a5c24": "NlArXr4Cldf9+zHXaZmbDyE27eegiZzYR+xtrMLu/odpgz1/LguzX8IBjmslmmAlz4/uHgTTXuCDXOIkHLSkMQ7Tv4xoeUeEXPbbNcDA6cvgRHg="};
 const CARTAO='';     // link de pagamento por cartão (https://...). Vazio: o botão não aparece
@@ -275,21 +299,20 @@ const GIFTS=[        // [nome, valor em reais (0 = valor livre), cor do fundo, d
 {
   const $=i=>document.getElementById(i),brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
   const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
-  let nomes=[];
+  let nomes=[],codigo='';
   const resp=i=>document.querySelector(`input[name=p${i}]:checked`)?.value;
-  const upd=()=>{
-    const l=['Olá! Confirmação para o casamento de Rafael & Maria Luiza',...nomes.map((n,i)=>`${n}: ${resp(i)==='s'?'vai':'não vai'}`)];
-    if($('comida').value.trim())l.push('Restrição alimentar: '+$('comida').value.trim());
-    if($('recado').value.trim())l.push('Recado: '+$('recado').value.trim());
-    $('send').href=wa(l.join('\n'));
-  };
-  $('f').addEventListener('input',upd);$('f').addEventListener('submit',e=>e.preventDefault());
-  $('send').addEventListener('click',e=>{
+  const upd=()=>{};
+  $('f').addEventListener('submit',e=>e.preventDefault());
+  $('send').addEventListener('click',async()=>{
     const k=nomes.findIndex((n,i)=>!resp(i));
-    if(k>=0){e.preventDefault();$('fm').textContent='Falta responder por '+nomes[k]+'.';$('p'+k+'s').focus();return}
-    upd();$('fm').textContent='Falta só tocar em enviar no WhatsApp. Sem isso, a confirmação não chega.';
+    if(k>=0){$('fm').textContent='Falta responder por '+nomes[k]+'.';$('p'+k+'s').focus();return}
+    const b=$('send');b.disabled=true;$('fm').textContent='Enviando…';
+    try{
+      await sb('confirmacoes',{convite:codigo,vao:nomes.filter((n,i)=>resp(i)==='s').join(', '),nao_vao:nomes.filter((n,i)=>resp(i)==='n').join(', '),restricao:$('comida').value.trim().slice(0,500)||null,recado:$('recado').value.trim().slice(0,2000)||null});
+      $('fm').textContent='Confirmação enviada! Obrigado 💛 Se precisar mudar algo, é só enviar de novo.';
+    }catch{ $('fm').textContent='Não foi possível enviar agora. Confira a internet e tente de novo.' }
+    b.disabled=false;
   });
-  $('pedir').href=wa('Olá, Rafael & Maria Luiza! Não encontrei o link pessoal do meu convite. Podem me mandar de novo? Meu nome é ');
   const abrir=async()=>{
     let c=location.hash.slice(1).toLowerCase();
     if(!c||/^(presenca|presentes|local)$/.test(c)){try{c=sessionStorage.getItem('convite')||''}catch{c=''}}
@@ -299,7 +322,7 @@ const GIFTS=[        // [nome, valor em reais (0 = valor livre), cor do fundo, d
     if(!Object.hasOwn(CONVITES,id))return;
     const raw=Uint8Array.from(atob(CONVITES[id]),x=>x.charCodeAt(0)),key=await crypto.subtle.importKey('raw',await h('k:'+c),'AES-GCM',false,['decrypt']);
     nomes=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))));
-    try{sessionStorage.setItem('convite',c)}catch{}
+    codigo=c;try{sessionStorage.setItem('convite',c)}catch{}
     $('people').replaceChildren(...nomes.map((n,i)=>{
       const d=document.createElement('fieldset');d.className='p';d.setAttribute('aria-label',n);
       const b=document.createElement('b');b.textContent=n;
@@ -315,16 +338,16 @@ const GIFTS=[        // [nome, valor em reais (0 = valor livre), cor do fundo, d
   const limpa=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ,.-]/g,'').replace(/\s+/g,' ').trim();
   const brcode=(key,v,d)=>{const info=d?fld('02',(x=>x.length>40?x.slice(0,41).replace(/\s+\S*$/,''):x)(limpa('Presente '+d))):'';const p=fld('00','01')+fld('26',fld('00','br.gov.bcb.pix')+fld('01',key)+info)+fld('52','0000')+fld('53','986')+fld('54',v.toFixed(2))+fld('58','BR')+fld('59','RAFAEL E MARIA LUIZA')+fld('60','BELO HORIZONTE')+fld('62',fld('05','***'))+'6304';return p+crc(p)};
 
-  let cur=-1;
+  let cur=-1,curV=0;
   $('gifts').innerHTML=GIFTS.map(([n,v,c,d],i)=>`<button type="button" class="gift" id="g${i}"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="${c}"/>${d}</svg><span>${n}</span><b>${v?brl(v).replace(',00',''):'Você escolhe'}</b><i>Presentear</i></button>`).join('');
   const show=()=>{
     if(cur<0)return;const [n,fix]=GIFTS[cur],v=fix||parseFloat($('valor').value.replace(/\.(?=\d{3})/g,'').replace(',','.'))||0;
     $('lv').hidden=!!fix;$('gt').textContent=n;
     const MIN=100,ok=PIX&&v>=MIN;$('pix').classList.toggle('nokey',!ok);$('has').hidden=!ok;$('qr').innerHTML='';
-    $('gp').textContent=!PIX?'A chave Pix dos noivos ainda não foi colocada neste site.':ok?`${brl(v)}. Aponte a câmera do app do seu banco ou copie o código. O nome do presente já vai na descrição do Pix, então não precisa avisar os noivos.`:(v>0?'O valor mínimo é R$ 100,00.':'Digite um valor a partir de R$ 100,00.');
+    $('gp').textContent=!PIX?'A chave Pix dos noivos ainda não foi colocada neste site.':ok?`${brl(v)}. Aponte a câmera do app do seu banco ou copie o código. O nome do presente já vai na descrição do Pix.`:(v>0?'O valor mínimo é R$ 100,00.':'Digite um valor a partir de R$ 100,00.');
     if(ok){const c=brcode(PIX,v,n);$('code').textContent=c;if(window.qrcode){const q=qrcode(0,'M');q.addData(c);q.make();$('qr').innerHTML=q.createSvgTag({scalable:true,margin:2})}}
     const cc=GIFTS[cur][4]||CARTAO;$('cc').hidden=!cc;if(cc)$('card').href=cc;
-    $('aviso').href=wa(`Olá, Rafael & Maria Luiza! Escolhi um presente para vocês: ${n}${v>0?' ('+brl(v)+')':''}. Com carinho, `);
+    $('rmsg').textContent='';curV=v;
   };
   $('gifts').addEventListener('click',e=>{const b=e.target.closest('.gift');if(!b)return;cur=+b.id.slice(1);$('copy').textContent='Copiar código Pix';show();$('pix').showModal()});
   $('fechar').addEventListener('click',()=>$('pix').close());$('pix').addEventListener('click',e=>{if(e.target===$('pix'))$('pix').close()});
@@ -332,6 +355,12 @@ const GIFTS=[        // [nome, valor em reais (0 = valor livre), cor do fundo, d
     document.querySelectorAll('.faixa button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     GIFTS.forEach(([,v],i)=>{$('g'+i).hidden=!!v&&(v<+b.dataset.a||v>+b.dataset.b)})});
   $('valor').addEventListener('input',show);
+  $('rf').addEventListener('submit',async e=>{e.preventDefault();
+    const nome=$('rnome').value.trim();if(!nome){$('rmsg').textContent='Escreva o seu nome.';$('rnome').focus();return}
+    const b=$('renviar');b.disabled=true;$('rmsg').textContent='Enviando…';
+    try{await sb('recados',{nome:nome.slice(0,120),presente:GIFTS[cur][0],valor:curV||null,recado:$('rtexto').value.trim().slice(0,2000)||null});$('rmsg').textContent='Recado enviado! 💛';$('rtexto').value=''}
+    catch{$('rmsg').textContent='Não foi possível enviar agora. Tente de novo.'}
+    b.disabled=false});
   $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Código copiado'}catch{$('copy').textContent='Segure o código abaixo para copiar'}});
 }
 </script>
@@ -349,6 +378,36 @@ const GIFTS=[        // [nome, valor em reais (0 = valor livre), cor do fundo, d
     setTimeout(()=>{c.classList.add('gone');R.forEach(x=>x.inert=false);document.body.style.overflow='';scrollTo(0,0)},calm?0:2300);
     setTimeout(()=>c.remove(),calm?50:3200);
   });
+}
+ 
+{
+  const $=i=>document.getElementById(i),D=document.documentElement;
+  const data=x=>new Date(x).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  const brl=v=>v==null?'':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const row=(tb,cells)=>{const tr=document.createElement('tr');cells.forEach(c=>{const td=document.createElement('td');td.textContent=c??'';tr.append(td)});$(tb).append(tr)};
+  let tok='';try{tok=sessionStorage.getItem('sbtok')||''}catch{}
+  const get=async t=>{const r=await fetch(`${SB_URL}/rest/v1/${t}?select=*&order=criado_em.desc`,{headers:{apikey:SB_KEY,Authorization:'Bearer '+tok}});if(r.status===401){sair();throw 0}if(!r.ok)throw 0;return r.json()};
+  const carregar=async()=>{
+    $('login').hidden=true;$('painel').hidden=false;$('kpi').textContent='Carregando…';
+    try{
+      const [c,rc]=await Promise.all([get('confirmacoes'),get('recados')]);
+      const ult=new Map();for(const x of c)if(!ult.has(x.convite))ult.set(x.convite,x);
+      const conta=s=>s?s.split(', ').filter(Boolean).length:0;
+      let vao=0,nao=0;for(const x of ult.values()){vao+=conta(x.vao);nao+=conta(x.nao_vao)}
+      const total=rc.reduce((a,x)=>a+(Number(x.valor)||0),0);
+      $('kpi').innerHTML='';[[vao,'pessoas confirmadas'],[nao,'não vão'],[ult.size,'convites respondidos'],[rc.length,'recados'],[brl(total),'em presentes avisados']].forEach(([n,t])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=n;d.append(b,t);$('kpi').append(d)});
+      $('tconf').replaceChildren();[...ult.values()].forEach(x=>row('tconf',[data(x.criado_em),x.convite,x.vao,x.nao_vao,x.restricao,x.recado]));
+      $('trec').replaceChildren();rc.forEach(x=>row('trec',[data(x.criado_em),x.nome,x.presente,brl(x.valor),x.recado]));
+    }catch{if(tok)$('kpi').textContent='Não foi possível carregar. Toque em Atualizar.'}
+  };
+  const sair=()=>{tok='';try{sessionStorage.removeItem('sbtok')}catch{};$('painel').hidden=true;$('login').hidden=false};
+  $('login').addEventListener('submit',async e=>{e.preventDefault();$('lmsg').textContent='Entrando…';
+    try{const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:$('lemail').value.trim(),password:$('lsenha').value})});
+      const j=await r.json();if(!r.ok||!j.access_token)throw 0;tok=j.access_token;try{sessionStorage.setItem('sbtok',tok)}catch{};$('lsenha').value='';$('lmsg').textContent='';carregar()}
+    catch{$('lmsg').textContent='E-mail ou senha incorretos.'}});
+  $('lsair').addEventListener('click',sair);$('latual').addEventListener('click',carregar);
+  const rota=()=>{const a=location.hash==='#noivos';D.classList.toggle('adm',a);if(a){document.getElementById('cover')?.remove();document.querySelectorAll('main,section,footer').forEach(x=>x.inert=false);document.body.style.overflow='';if(tok)carregar()}};
+  addEventListener('hashchange',rota);rota();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i);let t=false;const F=()=>[...document.querySelectorAll('#f input,#f textarea,#valor')];addEventListener('input',()=>{t=true});h?.snapshot?.(()=>t?{v:F().map(e=>[e.id,e.type==='radio'?e.checked:e.value])}:{});h?.ready?.(async d=>{await window.convitePronto;if(!d?.v)return;t=true;for(const[i,x]of d.v){const e=$(i);if(!e)continue;if(e.type==='radio')e.checked=x;else e.value=x}$('f').dispatchEvent(new Event('input',{bubbles:true}))})</script>
