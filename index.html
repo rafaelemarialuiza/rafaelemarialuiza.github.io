@@ -327,4 +327,30 @@ const GIFTS=[        // [nome, valor em reais (0 = valor livre), cor do fundo, d
     $('aviso').href=wa(`Olá, Rafael & Maria Luiza! Escolhi um presente para vocês: ${n}${v>0?' ('+brl(v)+')':''}. Com carinho, `);
   };
   $('gifts').addEventListener('click',e=>{const b=e.target.closest('.gift');if(!b)return;cur=+b.id.slice(1);$('copy').textContent='Copiar código Pix';show();$('pix').showModal()});
-  $('fechar').addEventListener('click',()=>$('pix').close());$('pix').addEventListener('click',e=>{if(e.target===$('pix'))$('pix').clos
+  $('fechar').addEventListener('click',()=>$('pix').close());$('pix').addEventListener('click',e=>{if(e.target===$('pix'))$('pix').close()});
+  document.querySelector('.faixa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    document.querySelectorAll('.faixa button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    GIFTS.forEach(([,v],i)=>{$('g'+i).hidden=!!v&&(v<+b.dataset.a||v>+b.dataset.b)})});
+  $('valor').addEventListener('input',show);
+  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Código copiado'}catch{$('copy').textContent='Segure o código abaixo para copiar'}});
+}
+</script>
+<script>
+{
+  const n=new Date(),d=Math.round((Date.UTC(2027,6,31)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+  document.getElementById('count').textContent=d>1?`Faltam ${d} dias`:d===1?'É amanhã!':d===0?'É hoje!':'';
+  const c=document.getElementById('cover'),R=[...document.querySelectorAll('main,section,footer')],b=document.getElementById('env');
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const shut=document.documentElement.classList.contains('js');
+  if(shut){R.forEach(x=>x.inert=true);document.body.style.overflow='hidden'}
+  b.addEventListener('click',()=>{
+    if(c.classList.contains('open'))return;
+    c.classList.add('open');
+    setTimeout(()=>{c.classList.add('gone');R.forEach(x=>x.inert=false);document.body.style.overflow='';scrollTo(0,0)},calm?0:2300);
+    setTimeout(()=>c.remove(),calm?50:3200);
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i);let t=false;const F=()=>[...document.querySelectorAll('#f input,#f textarea,#valor')];addEventListener('input',()=>{t=true});h?.snapshot?.(()=>t?{v:F().map(e=>[e.id,e.type==='radio'?e.checked:e.value])}:{});h?.ready?.(async d=>{await window.convitePronto;if(!d?.v)return;t=true;for(const[i,x]of d.v){const e=$(i);if(!e)continue;if(e.type==='radio')e.checked=x;else e.value=x}$('f').dispatchEvent(new Event('input',{bubbles:true}))})</script>
+</body>
+</html>
